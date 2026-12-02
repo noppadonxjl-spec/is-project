@@ -182,6 +182,8 @@ body.editing .shield:hover .pic { filter: brightness(1.15); }
   font-size: 1.1rem; line-height: 1; cursor: pointer;
 }
 body.editing .rm { display: grid; place-items: center; }
+body:not([data-view="home"]) .home-gal { display: none; }
+.home-gal { padding-bottom: 3rem; }
 .gallery { display: grid; gap: 1.4rem; margin: 1.8rem auto 0; max-width: 640px; }
 .gal-item { position: relative; margin: 0; }
 .gal-item img { display: block; width: 100%; height: auto; border: 3px solid var(--gold-deep); box-shadow: 0 4px 14px rgba(40,20,5,.35); }
@@ -305,6 +307,11 @@ body.editing .penbtn { display: none; }
   </div>
 </header>
 
+<section class="home-gal wrap">
+  <div class="gallery" data-gal="home"></div>
+  <button class="add" type="button" data-addimg="home">＋ เพิ่มรูป</button>
+</section>
+
 <main class="stage wrap">
   <section class="scroll" data-panel="events" hidden>
     <a class="back" href="#home">‹ กลับหน้าปราสาท</a>
@@ -343,6 +350,8 @@ body.editing .penbtn { display: none; }
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
     <ul class="roster" id="roster"></ul>
     <button class="add" id="addMember" type="button">＋ เพิ่มสมาชิก</button>
+    <div class="gallery" data-gal="members"></div>
+    <button class="add" type="button" data-addimg="members">＋ เพิ่มรูป</button>
   </section>
 </main>
 
@@ -389,7 +398,7 @@ body.editing .penbtn { display: none; }
       importance: 'ส่วนนี้ไว้อธิบายว่าเหตุการณ์นี้สำคัญอย่างไร และเหตุใดจึงเป็นจุดเปลี่ยนของประวัติศาสตร์',
       impact: 'ส่วนนี้ไว้เล่าว่าเรื่องนี้ยังส่งผลต่อสังคม ความคิด และชีวิตของเราในปัจจุบันอย่างไร'
     },
-    images: { events: [], importance: [], impact: [] },
+    images: { home: [], events: [], importance: [], impact: [], members: [] },
     members: [
       { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'หัวหน้ากลุ่ม', photo: '' },
       { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' },
