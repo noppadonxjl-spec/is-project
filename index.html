@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>เสนอครู พชพร IS</title>
+<title>เว็บเสนอโครงงาน IS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Cinzel:wght@500;700&family=Trirong:wght@400;500;600&display=swap">
@@ -182,6 +182,11 @@ body.editing .shield:hover .pic { filter: brightness(1.15); }
   font-size: 1.1rem; line-height: 1; cursor: pointer;
 }
 body.editing .rm { display: grid; place-items: center; }
+.gallery { display: grid; gap: 1.4rem; margin: 1.8rem auto 0; max-width: 640px; }
+.gal-item { position: relative; margin: 0; }
+.gal-item img { display: block; width: 100%; height: auto; border: 3px solid var(--gold-deep); box-shadow: 0 4px 14px rgba(40,20,5,.35); }
+.gal-item .rm { top: -10px; right: -10px; }
+.gal-item .cap { display: none; }
 .add {
   display: none; margin: 2.2rem auto 0; padding: .7rem 1.5rem; cursor: pointer;
   font-family: var(--f-display); font-size: 1rem; color: var(--crimson-deep);
@@ -266,10 +271,10 @@ body.editing .penbtn { display: none; }
   <img src="hero.jpg" width="1376" height="768" fetchpriority="high" alt="ปราสาทบนเนินผา อัศวินขี่ม้าเดินบนถนนหิน และชาวบ้านเกี่ยวข้าวในทุ่งสีทอง">
   <div class="wrap hero-in">
     <p class="eyebrow">Independent Study</p>
-    <h1 data-text="title" data-edit data-line="1" data-ph="ฟิวดัล"></h1>
+    <h1 data-text="title" data-edit data-line="1" data-ph="ชื่อโครงงาน"></h1>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
-    <p class="sub" data-text="sub" data-edit data-line="1" data-ph="โรงเรียนกุฉินารายณ์ ม 5/3"></p>
-    <nav class="gates" aria-label="ฟิวดัล">
+    <p class="sub" data-text="sub" data-edit data-line="1" data-ph="โรงเรียน · ชั้น · ปีการศึกษา"></p>
+    <nav class="gates" aria-label="หัวข้อโครงงาน">
       <ul>
         <li>
           <a class="banner" href="#events" data-go="events">
@@ -307,6 +312,8 @@ body.editing .penbtn { display: none; }
     <h2>เหตุการณ์</h2>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
     <div class="prose" data-text="events" data-edit data-ph="พิมพ์เนื้อหาเหตุการณ์ที่นี่"></div>
+    <div class="gallery" data-gal="events"></div>
+    <button class="add" type="button" data-addimg="events">＋ เพิ่มรูป</button>
   </section>
 
   <section class="scroll" data-panel="importance" hidden>
@@ -315,6 +322,8 @@ body.editing .penbtn { display: none; }
     <h2>ความสำคัญ</h2>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
     <div class="prose" data-text="importance" data-edit data-ph="พิมพ์เนื้อหาความสำคัญที่นี่"></div>
+    <div class="gallery" data-gal="importance"></div>
+    <button class="add" type="button" data-addimg="importance">＋ เพิ่มรูป</button>
   </section>
 
   <section class="scroll" data-panel="impact" hidden>
@@ -323,6 +332,8 @@ body.editing .penbtn { display: none; }
     <h2>ส่งผลอย่างไรในปัจจุบัน</h2>
     <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
     <div class="prose" data-text="impact" data-edit data-ph="พิมพ์ผลที่ส่งต่อมาถึงปัจจุบันที่นี่"></div>
+    <div class="gallery" data-gal="impact"></div>
+    <button class="add" type="button" data-addimg="impact">＋ เพิ่มรูป</button>
   </section>
 
   <section class="scroll" data-panel="members" hidden>
@@ -352,6 +363,7 @@ body.editing .penbtn { display: none; }
 </div>
 
 <input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="galIn" accept="image/*" hidden>
 
 <div class="editbar" id="editbar" role="region" aria-label="โหมดแก้ไข" hidden>
   <span id="hint">โหมดแก้ไข · คลิกที่ข้อความแล้วพิมพ์ได้เลย บันทึกอัตโนมัติ</span>
@@ -371,12 +383,13 @@ body.editing .penbtn { display: none; }
   /* ข้อความเริ่มต้น: แก้ตรงนี้ในโค้ดได้ หรือกดปุ่ม "แก้ไข" ในหน้าเว็บ */
   var DEFAULTS = {
     text: {
-      title: 'งานครูพชพร',
-      sub: 'โรงเรียนกุฉินารายณ์ ที่มีครูสอนประวัติศาตร์สุดสวย',
+      title: 'ชื่อโครงงาน IS ของคุณ',
+      sub: 'ชื่อโรงเรียน · ระดับชั้น · ปีการศึกษา',
       events: 'ส่วนนี้ไว้เล่าเรื่องราวของเหตุการณ์\n\nลองเล่าตามลำดับเวลา ว่าเกิดอะไรขึ้น เมื่อไหร่ ที่ไหน และมีใครเกี่ยวข้องบ้าง',
       importance: 'ส่วนนี้ไว้อธิบายว่าเหตุการณ์นี้สำคัญอย่างไร และเหตุใดจึงเป็นจุดเปลี่ยนของประวัติศาสตร์',
       impact: 'ส่วนนี้ไว้เล่าว่าเรื่องนี้ยังส่งผลต่อสังคม ความคิด และชีวิตของเราในปัจจุบันอย่างไร'
     },
+    images: { events: [], importance: [], impact: [] },
     members: [
       { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'หัวหน้ากลุ่ม', photo: '' },
       { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' },
@@ -398,6 +411,15 @@ body.editing .penbtn { display: none; }
     if (s.text && typeof s.text === 'object') {
       Object.keys(DEFAULTS.text).forEach(function (k) {
         if (typeof s.text[k] === 'string') state.text[k] = s.text[k].slice(0, 20000);
+      });
+    }
+    if (s.images && typeof s.images === 'object') {
+      Object.keys(DEFAULTS.images).forEach(function (k) {
+        if (Array.isArray(s.images[k])) {
+          state.images[k] = s.images[k].filter(function (d) {
+            return typeof d === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d);
+          }).slice(0, 12);
+        }
       });
     }
     if (Array.isArray(s.members)) {
@@ -571,6 +593,61 @@ body.editing .penbtn { display: none; }
     rd.readAsDataURL(f);
   });
 
+
+  /* ---------- รูปประกอบในแต่ละหัวข้อ ---------- */
+  var galTarget = '';
+  function renderGalleries() {
+    document.querySelectorAll('[data-gal]').forEach(function (box) {
+      var k = box.dataset.gal;
+      box.textContent = '';
+      state.images[k].forEach(function (src, i) {
+        var f = document.createElement('figure');
+        f.className = 'gal-item';
+        var im = document.createElement('img');
+        im.alt = '';
+        im.src = src;
+        var x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'rm';
+        x.setAttribute('aria-label', 'ลบรูปนี้');
+        x.textContent = '\u00d7';
+        x.addEventListener('click', function () { state.images[k].splice(i, 1); save(); renderGalleries(); });
+        f.appendChild(im);
+        f.appendChild(x);
+        box.appendChild(f);
+      });
+    });
+  }
+  document.querySelectorAll('[data-addimg]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.images[b.dataset.addimg].length >= 12) return;
+      galTarget = b.dataset.addimg;
+      $('galIn').click();
+    });
+  });
+  $('galIn').addEventListener('change', function () {
+    var input = $('galIn');
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f || !state.images[galTarget]) return;
+    var k = galTarget;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var MAX = 900, sc = Math.min(1, MAX / img.width);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        state.images[k].push(c.toDataURL('image/jpeg', 0.8));
+        save();
+        renderGalleries();
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
   function setEditing(on) {
     editing = on;
     document.body.classList.toggle('editing', on);
@@ -595,7 +672,7 @@ body.editing .penbtn { display: none; }
     armed = false;
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = clone(DEFAULTS);
-    loadRemote(function () { applyText(); renderRoster(); });
+    loadRemote(function () { applyText(); renderRoster(); renderGalleries(); });
     b.textContent = 'ล้างที่แก้ไข';
   });
 
@@ -681,10 +758,11 @@ body.editing .penbtn { display: none; }
 
   applyText();
   renderRoster();
+  renderGalleries();
   route();
   loadRemote(function () {
     if (unlocked) loadDraft();
-    if (!editing) { applyText(); renderRoster(); }
+    if (!editing) { applyText(); renderRoster(); renderGalleries(); }
   });
   $('exportBtn').addEventListener('click', exportJSON);
 
