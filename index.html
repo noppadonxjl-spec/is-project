@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>เว็บเสนอโครงงาน IS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Cinzel:wght@500;700&family=Trirong:wght@400;500;600&display=swap">
+<style>
+:root {
+  /* Layout: castle image fills the hero; four heraldic banners hang below the title as the menu.
+     Choosing a banner compacts the hero and unrolls a parchment scroll beneath it. */
+  --ground: #1a120c;
+  --parch: #efe2c2;
+  --parch-2: #e0cc9c;
+  --ink: #2a1a0e;
+  --ink-soft: #5d4630;
+  --gold: #d4a84a;
+  --gold-deep: #8a6a2f;
+  --crimson: #8e1f1f;
+  --crimson-deep: #5a1111;
+  --f-display: 'Chonburi', 'Noto Serif Thai', serif;
+  --f-body: 'Trirong', 'Noto Serif Thai', Georgia, serif;
+  --f-label: 'Cinzel', 'Trirong', serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--parch);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.75;
+}
+body.editing { padding-bottom: 96px; }
+a:focus-visible, button:focus-visible { outline: 2px solid #fff3c8; outline-offset: 3px; }
+.wrap {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(170px, 38vw, 520px);
+  padding-bottom: 52px;
+  transition: padding-top .6s ease;
+}
+.hero > img {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 40% 18%;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, rgba(26,18,12,0) 0%, rgba(26,18,12,0) 38%, rgba(26,18,12,.74) 66%, var(--ground) 97%);
+}
+body:not([data-view="home"]) .hero { padding-top: clamp(56px, 8vw, 96px); padding-bottom: 36px; }
+body:not([data-view="home"]) .hero::after {
+  background: linear-gradient(to bottom, rgba(26,18,12,.62) 0%, rgba(26,18,12,.86) 62%, var(--ground) 98%);
+}
+.hero-in { text-align: center; --orn: var(--gold); }
+.eyebrow {
+  margin: 0; font-family: var(--f-label); font-weight: 700;
+  letter-spacing: .34em; text-transform: uppercase; font-size: .78rem; color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+h1 {
+  margin: .35rem 0 .2rem; font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(2rem, 6.2vw, 4rem); line-height: 1.3; text-wrap: balance;
+  color: var(--parch); text-shadow: 0 3px 16px rgba(0,0,0,.85);
+}
+.sub { margin: .5rem 0 0; font-size: 1.05rem; color: var(--parch-2); text-shadow: 0 2px 8px rgba(0,0,0,.85); }
+body:not([data-view="home"]) h1 { font-size: clamp(1.5rem, 3.8vw, 2.3rem); }
+body:not([data-view="home"]) .sub { font-size: .95rem; }
+
+.orn { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--orn, var(--gold-deep)); margin: .6rem 0; }
+.orn i { display: block; height: 1px; width: min(22vw, 150px); background: linear-gradient(90deg, transparent, currentColor); }
+.orn i:last-child { background: linear-gradient(270deg, transparent, currentColor); }
+.orn svg { width: 12px; height: 12px; flex: none; }
+
+/* ---------- banners ---------- */
+.gates ul {
+  list-style: none; margin: 30px auto 0; padding: 0; max-width: 880px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+.gates li { position: relative; display: flex; filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+.vines { position: absolute; left: -18px; top: -18px; z-index: 3; overflow: visible; pointer-events: none; transition: transform .25s ease; }
+.gates li:hover .vines { transform: translateY(-5px); }
+.decor { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; }
+.banner {
+  --notch: 20px;
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  padding: 1.15rem .8rem calc(var(--notch) + 1.5rem);
+  color: var(--parch); text-decoration: none; text-align: center;
+  font-family: var(--f-display); font-size: 1.08rem; line-height: 1.4;
+  background: linear-gradient(var(--gold), var(--gold-deep));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--notch)), 0 100%);
+  transition: transform .25s ease;
+}
+.banner::before {
+  content: ""; position: absolute; inset: 2px; z-index: 0;
+  background: linear-gradient(170deg, var(--crimson), var(--crimson-deep));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--notch)), 0 100%);
+}
+.banner > * { position: relative; z-index: 1; }
+.banner span { text-wrap: balance; }
+.banner svg { width: 46px; height: 46px; color: var(--gold); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.banner:hover { transform: translateY(-5px); }
+.banner:hover::before { background: linear-gradient(170deg, #a8282a, #6e1515); }
+.banner:focus-visible { background: #fff3c8; outline: none; }
+.banner[aria-current="page"] { background: linear-gradient(#f4d684, #c9972f); }
+.banner[aria-current="page"]::before { background: linear-gradient(170deg, #b02a2a, #7a1818); }
+body:not([data-view="home"]) .banner { --notch: 14px; gap: .3rem; padding: .75rem .6rem calc(var(--notch) + 1rem); font-size: .98rem; }
+body:not([data-view="home"]) .banner svg { width: 30px; height: 30px; }
+
+/* ---------- scroll panels ---------- */
+body[data-view="home"] .stage { display: none; }
+.stage { padding-bottom: 60px; --orn: var(--gold-deep); }
+.scroll {
+  position: relative; isolation: isolate; margin-top: 8px;
+  padding: clamp(36px, 6vw, 64px) clamp(20px, 5vw, 64px) clamp(36px, 6vw, 60px);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #f7ecd1 0%, var(--parch) 55%, var(--parch-2) 100%);
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px var(--gold-deep);
+  outline: 1px solid var(--gold-deep); outline-offset: -12px;
+  animation: unroll .5s ease both;
+}
+.scroll::before, .scroll::after {
+  content: ""; position: absolute; left: -14px; right: -14px; height: 22px; border-radius: 11px;
+  background: linear-gradient(#5b3d1a, #a67b3b 45%, #5b3d1a);
+  box-shadow: 0 6px 10px rgba(0,0,0,.45);
+}
+.scroll::before { top: -12px; }
+.scroll::after { bottom: -12px; }
+@keyframes unroll { from { transform: translateY(10px); opacity: .6; } to { transform: none; opacity: 1; } }
+.back { display: inline-block; font-size: .95rem; color: var(--crimson); text-decoration: none; padding: .2rem 0; }
+.back:hover { text-decoration: underline; }
+.num { margin: .4rem 0 0; text-align: center; font-family: var(--f-label); font-weight: 700; letter-spacing: .4em; color: var(--gold-deep); font-size: .95rem; padding-left: .4em; }
+h2 {
+  margin: .1rem 0; text-align: center; font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.35; color: var(--crimson-deep); text-wrap: balance;
+}
+.prose {
+  max-width: 62ch; min-height: 8rem; margin: 1.6rem auto 0;
+  font-size: 1.1rem; line-height: 1.95; white-space: pre-wrap; overflow-wrap: break-word;
+}
+
+/* ---------- members ---------- */
+.roster { list-style: none; margin: 2.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.2rem 1.5rem; }
+.member { position: relative; width: 200px; max-width: 100%; text-align: center; }
+.shield {
+  --shape: polygon(0 0, 100% 0, 100% 56%, 90% 74%, 70% 90%, 50% 100%, 30% 90%, 10% 74%, 0 56%);
+  position: relative; display: block; width: 132px; aspect-ratio: 132 / 156; max-width: 100%; margin: 0 auto; padding: 0; border: 0;
+  background: linear-gradient(var(--gold-deep), #c79a40); clip-path: var(--shape);
+  filter: none; cursor: default;
+}
+.shield:disabled { color: inherit; }
+body.editing .shield { cursor: pointer; }
+body.editing .shield:hover .pic { filter: brightness(1.15); }
+.pic {
+  position: absolute; inset: 3px; clip-path: var(--shape);
+  display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(170deg, #7d1c1c, #4a0e0e);
+}
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic svg { fill: var(--parch); opacity: .85; height: auto; align-self: end; }
+.member-card { filter: drop-shadow(0 8px 8px rgba(0,0,0,.35)); }
+.m-name { margin: 1rem 0 .1rem; font-family: var(--f-display); font-size: 1.1rem; line-height: 1.45; color: var(--crimson-deep); }
+.m-detail { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.m-role { margin: .25rem 0 0; font-size: .92rem; line-height: 1.5; font-weight: 600; color: var(--crimson); }
+.rm {
+  display: none; position: absolute; top: -8px; right: 8px; z-index: 2; width: 30px; height: 30px; padding: 0;
+  border-radius: 50%; border: 2px solid var(--gold-deep); background: var(--crimson); color: var(--parch);
+  font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+body.editing .rm { display: grid; place-items: center; }
+.add {
+  display: none; margin: 2.2rem auto 0; padding: .7rem 1.5rem; cursor: pointer;
+  font-family: var(--f-display); font-size: 1rem; color: var(--crimson-deep);
+  background: transparent; border: 2px dashed var(--gold-deep);
+}
+.add:hover { background: rgba(138,106,47,.14); }
+body.editing .add { display: block; }
+
+/* ---------- edit mode ---------- */
+[data-edit] { outline: none; }
+body.editing [data-edit] { outline: 2px dashed var(--gold-deep); outline-offset: 6px; cursor: text; }
+body.editing .hero [data-edit] { outline-color: var(--gold); }
+body.editing [data-edit]:focus { outline: 2px solid var(--crimson); }
+body.editing .hero [data-edit]:focus { outline-color: #fff3c8; }
+body.editing [data-edit]:empty::before { content: attr(data-ph); opacity: .5; }
+.penbtn {
+  position: fixed; z-index: 60;
+  top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px);
+  display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; cursor: pointer;
+  color: var(--gold); background: rgba(26,18,12,.72); border: 1px solid var(--gold-deep); border-radius: 999px;
+  font-family: var(--f-body); font-size: .9rem; line-height: 1.4;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.penbtn:hover { background: rgba(26,18,12,.92); }
+.penbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.editing .penbtn { display: none; }
+.editbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(26,18,12,.95); border-top: 1px solid var(--gold-deep); color: var(--parch);
+  font-size: .95rem; line-height: 1.5;
+}
+.editbar button {
+  padding: .45rem 1.1rem; cursor: pointer; font-family: var(--f-body); font-size: .95rem;
+  color: var(--parch); background: transparent; border: 1px solid var(--gold-deep); border-radius: 999px;
+}
+.editbar button:hover { background: rgba(212,168,74,.16); }
+.editbar .primary { background: var(--crimson); border-color: var(--gold); }
+.editbar .primary:hover { background: #a8282a; }
+
+/* ---------- รหัสผ่านเข้าโหมดแก้ไข ---------- */
+.gate {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(10,6,3,.78);
+}
+.gate-box {
+  width: min(420px, 100%); padding: 28px 26px; color: var(--ink);
+  background: linear-gradient(#f7ecd1, var(--parch-2));
+  box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px var(--gold-deep);
+  outline: 1px solid var(--gold-deep); outline-offset: -8px;
+}
+.gate-box h3 { margin: 0 0 .3rem; font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1.4; color: var(--crimson-deep); }
+.gate-box p { margin: 0 0 1rem; font-size: .98rem; line-height: 1.6; color: var(--ink-soft); }
+.gate-box label { display: block; margin: .6rem 0 .25rem; font-size: .95rem; }
+.gate-box input { width: 100%; padding: .6rem .8rem; font: inherit; color: var(--ink); background: #fbf3de; border: 1px solid var(--gold-deep); }
+.gate-box input:focus-visible { outline: 2px solid var(--crimson); outline-offset: 1px; }
+.gate-box .gate-err { min-height: 1.5em; margin: .7rem 0 0; color: var(--crimson); font-weight: 600; }
+.gate-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: .8rem; }
+.gate-actions button { padding: .5rem 1.2rem; cursor: pointer; font: inherit; font-size: .95rem; color: var(--crimson-deep); background: transparent; border: 1px solid var(--gold-deep); border-radius: 999px; }
+.gate-actions .primary { color: var(--parch); background: var(--crimson); }
+
+@media (max-width: 640px) {
+  .gates ul { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .banner { font-size: 1rem; }
+  .prose { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="penbtn" id="penBtn" type="button" aria-pressed="false" title="แก้ไขข้อความ" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg>
+  <span>แก้ไข</span>
+</button>
+
+<header class="hero">
+  <img src="hero.jpg" width="1376" height="768" fetchpriority="high" alt="ปราสาทบนเนินผา อัศวินขี่ม้าเดินบนถนนหิน และชาวบ้านเกี่ยวข้าวในทุ่งสีทอง">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Independent Study</p>
+    <h1 data-text="title" data-edit data-line="1" data-ph="ชื่อโครงงาน"></h1>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    <p class="sub" data-text="sub" data-edit data-line="1" data-ph="โรงเรียน · ชั้น · ปีการศึกษา"></p>
+    <nav class="gates" aria-label="หัวข้อโครงงาน">
+      <ul>
+        <li>
+          <a class="banner" href="#events" data-go="events">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8L32 32"/><path d="M28 36l8-8"/><path d="M32 32l6 6"/><circle cx="40" cy="40" r="2"/><path d="M40 8L16 32"/><path d="M12 28l8 8"/><path d="M16 32l-6 6"/><circle cx="8" cy="40" r="2"/></svg>
+            <span>เหตุการณ์</span>
+          </a>
+        </li>
+        <li>
+          <a class="banner" href="#importance" data-go="importance">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34L6 14l10 10 8-14 8 14 10-10-2 20z"/><path d="M8 41h32"/><circle cx="6" cy="11" r="2"/><circle cx="24" cy="7" r="2"/><circle cx="42" cy="11" r="2"/></svg>
+            <span>ความสำคัญ</span>
+          </a>
+        </li>
+        <li>
+          <a class="banner" href="#impact" data-go="impact">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 6h26"/><path d="M11 42h26"/><path d="M14 6c0 14 10 14 10 18s-10 4-10 18"/><path d="M34 6c0 14-10 14-10 18s10 4 10 18"/><path d="M19 38h10"/></svg>
+            <span>ส่งผลอย่างไรในปัจจุบัน</span>
+          </a>
+        </li>
+        <li>
+          <a class="banner" href="#members" data-go="members">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v13c0 9-7 15-16 19-9-4-16-10-16-19V11z"/><path d="M24 5v38"/><path d="M8 22h32"/></svg>
+            <span>สมาชิก</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="stage wrap">
+  <section class="scroll" data-panel="events" hidden>
+    <a class="back" href="#home">‹ กลับหน้าปราสาท</a>
+    <p class="num">I</p>
+    <h2>เหตุการณ์</h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    <div class="prose" data-text="events" data-edit data-ph="พิมพ์เนื้อหาเหตุการณ์ที่นี่"></div>
+  </section>
+
+  <section class="scroll" data-panel="importance" hidden>
+    <a class="back" href="#home">‹ กลับหน้าปราสาท</a>
+    <p class="num">II</p>
+    <h2>ความสำคัญ</h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    <div class="prose" data-text="importance" data-edit data-ph="พิมพ์เนื้อหาความสำคัญที่นี่"></div>
+  </section>
+
+  <section class="scroll" data-panel="impact" hidden>
+    <a class="back" href="#home">‹ กลับหน้าปราสาท</a>
+    <p class="num">III</p>
+    <h2>ส่งผลอย่างไรในปัจจุบัน</h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    <div class="prose" data-text="impact" data-edit data-ph="พิมพ์ผลที่ส่งต่อมาถึงปัจจุบันที่นี่"></div>
+  </section>
+
+  <section class="scroll" data-panel="members" hidden>
+    <a class="back" href="#home">‹ กลับหน้าปราสาท</a>
+    <p class="num">IV</p>
+    <h2>สมาชิก</h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    <ul class="roster" id="roster"></ul>
+    <button class="add" id="addMember" type="button">＋ เพิ่มสมาชิก</button>
+  </section>
+</main>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-box" id="gateForm" autocomplete="off">
+    <h3 id="gateTitle">เข้าโหมดแก้ไข</h3>
+    <p id="gateMsg"></p>
+    <label for="gatePw">รหัสผ่าน</label>
+    <input id="gatePw" type="password">
+    <label for="gatePw2" id="gatePw2Label" hidden>ยืนยันรหัสผ่านอีกครั้ง</label>
+    <input id="gatePw2" type="password" hidden>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+    <div class="gate-actions">
+      <button type="button" id="gateCancel">ยกเลิก</button>
+      <button type="submit" class="primary">ตกลง</button>
+    </div>
+  </form>
+</div>
+
+<input type="file" id="photoIn" accept="image/*" hidden>
+
+<div class="editbar" id="editbar" role="region" aria-label="โหมดแก้ไข" hidden>
+  <span id="hint">โหมดแก้ไข · คลิกที่ข้อความแล้วพิมพ์ได้เลย บันทึกอัตโนมัติ</span>
+  <button id="resetBtn" type="button">ล้างที่แก้ไข</button>
+  <button id="doneBtn" type="button" class="primary">เสร็จสิ้น</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'is-medieval-v1';
+  var VIEWS = ['events', 'importance', 'impact', 'members'];
+  var HINT = 'โหมดแก้ไข · คลิกที่ข้อความแล้วพิมพ์ได้เลย บันทึกอัตโนมัติ';
+  var SIL = '<svg viewBox="0 0 60 70" width="62%" aria-hidden="true"><circle cx="30" cy="26" r="11"/><path d="M8 68C8 50 20 43 30 43s22 7 22 25z"/></svg>';
+
+  /* ข้อความเริ่มต้น: แก้ตรงนี้ในโค้ดได้ หรือกดปุ่ม "แก้ไข" ในหน้าเว็บ */
+  var DEFAULTS = {
+    text: {
+      title: 'ชื่อโครงงาน IS ของคุณ',
+      sub: 'ชื่อโรงเรียน · ระดับชั้น · ปีการศึกษา',
+      events: 'ส่วนนี้ไว้เล่าเรื่องราวของเหตุการณ์\n\nลองเล่าตามลำดับเวลา ว่าเกิดอะไรขึ้น เมื่อไหร่ ที่ไหน และมีใครเกี่ยวข้องบ้าง',
+      importance: 'ส่วนนี้ไว้อธิบายว่าเหตุการณ์นี้สำคัญอย่างไร และเหตุใดจึงเป็นจุดเปลี่ยนของประวัติศาสตร์',
+      impact: 'ส่วนนี้ไว้เล่าว่าเรื่องนี้ยังส่งผลต่อสังคม ความคิด และชีวิตของเราในปัจจุบันอย่างไร'
+    },
+    members: [
+      { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'หัวหน้ากลุ่ม', photo: '' },
+      { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' },
+      { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' },
+      { name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' }
+    ]
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function str(v, n) { return typeof v === 'string' ? v.slice(0, n || 300) : ''; }
+
+  var state = clone(DEFAULTS);
+  var editing = false;
+  var pickIndex = -1;
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        if (s.text && typeof s.text === 'object') {
+          Object.keys(DEFAULTS.text).forEach(function (k) {
+            if (typeof s.text[k] === 'string') state.text[k] = s.text[k].slice(0, 20000);
+          });
+        }
+        if (Array.isArray(s.members)) {
+          state.members = s.members.filter(function (m) { return m && typeof m === 'object'; }).slice(0, 16).map(function (m) {
+            return {
+              name: str(m.name), detail: str(m.detail), role: str(m.role),
+              photo: (typeof m.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.photo)) ? m.photo : ''
+            };
+          });
+        }
+      }
+    }
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      $('hint').textContent = HINT;
+    } catch (e) {
+      $('hint').textContent = 'พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม รูปหรือข้อความล่าสุดอาจไม่ถูกบันทึก';
+    }
+  }
+
+  function setCE(el, on) {
+    if (!on) { el.removeAttribute('contenteditable'); return; }
+    try { el.contentEditable = 'plaintext-only'; } catch (e) {}
+    if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+  }
+
+  function bindEdit(el, onChange) {
+    var line = el.dataset.line === '1';
+    el.addEventListener('input', function () {
+      var v = el.innerText.replace(/ /g, ' ');
+      if (line) v = v.replace(/\s*\n+\s*/g, ' ');
+      onChange(v.replace(/\n+$/, ''));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (line && e.key === 'Enter') { e.preventDefault(); el.blur(); }
+    });
+    el.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var t = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
+      if (line) t = t.replace(/\s*\n+\s*/g, ' ');
+      document.execCommand('insertText', false, t);
+    });
+  }
+
+  function applyText() {
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      el.textContent = state.text[el.dataset.text] || '';
+    });
+  }
+
+  document.querySelectorAll('[data-text]').forEach(function (el) {
+    bindEdit(el, function (v) { state.text[el.dataset.text] = v; save(); });
+  });
+
+  function renderRoster() {
+    var ul = $('roster');
+    ul.textContent = '';
+    state.members.forEach(function (m, i) {
+      var li = document.createElement('li');
+      li.className = 'member';
+      var card = document.createElement('div');
+      card.className = 'member-card';
+
+      var sh = document.createElement('button');
+      sh.type = 'button';
+      sh.className = 'shield';
+      sh.setAttribute('aria-label', 'เปลี่ยนรูปสมาชิก');
+      sh.disabled = !editing;
+      var pic = document.createElement('span');
+      pic.className = 'pic';
+      if (m.photo) {
+        var im = document.createElement('img');
+        im.alt = '';
+        im.src = m.photo;
+        pic.appendChild(im);
+      } else {
+        pic.innerHTML = SIL;
+      }
+      sh.appendChild(pic);
+      sh.addEventListener('click', function () { pickIndex = i; $('photoIn').click(); });
+      card.appendChild(sh);
+
+      [['name', 'm-name', 'ชื่อ นามสกุล'], ['detail', 'm-detail', 'ชั้น / เลขที่'], ['role', 'm-role', 'หน้าที่']].forEach(function (f) {
+        var p = document.createElement('p');
+        p.className = f[1];
+        p.setAttribute('data-edit', '');
+        p.dataset.line = '1';
+        p.dataset.ph = f[2];
+        p.textContent = m[f[0]];
+        bindEdit(p, function (v) { m[f[0]] = v.slice(0, 300); save(); });
+        if (editing) setCE(p, true);
+        card.appendChild(p);
+      });
+
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'rm';
+      rm.setAttribute('aria-label', 'ลบสมาชิกคนนี้');
+      rm.textContent = '×';
+      rm.addEventListener('click', function () {
+        state.members.splice(i, 1);
+        save();
+        renderRoster();
+      });
+
+      li.appendChild(card);
+      li.appendChild(rm);
+      ul.appendChild(li);
+    });
+  }
+
+  $('addMember').addEventListener('click', function () {
+    if (state.members.length >= 16) return;
+    state.members.push({ name: 'ชื่อ นามสกุล', detail: 'ชั้น ม.__ เลขที่ __', role: 'สมาชิก', photo: '' });
+    save();
+    renderRoster();
+  });
+
+  $('photoIn').addEventListener('change', function () {
+    var input = $('photoIn');
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f || pickIndex < 0 || !state.members[pickIndex]) return;
+    var target = state.members[pickIndex];
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var W = 264, H = 312;
+        var c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        var g = c.getContext('2d');
+        var sc = Math.max(W / img.width, H / img.height);
+        var w = img.width * sc, h = img.height * sc;
+        g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+        target.photo = c.toDataURL('image/jpeg', 0.82);
+        save();
+        renderRoster();
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll('[data-edit]').forEach(function (el) { setCE(el, on); });
+    document.querySelectorAll('.shield').forEach(function (b) { b.disabled = !on; });
+    $('editbar').hidden = !on;
+    $('penBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  $('penBtn').addEventListener('click', function () { setEditing(true); });
+  $('doneBtn').addEventListener('click', function () { setEditing(false); });
+
+  var armed = false;
+  $('resetBtn').addEventListener('click', function () {
+    var b = $('resetBtn');
+    if (!armed) {
+      armed = true;
+      b.textContent = 'กดอีกครั้งเพื่อยืนยัน';
+      setTimeout(function () { armed = false; b.textContent = 'ล้างที่แก้ไข'; }, 3500);
+      return;
+    }
+    armed = false;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    state = clone(DEFAULTS);
+    applyText();
+    renderRoster();
+    b.textContent = 'ล้างที่แก้ไข';
+  });
+
+  function route() {
+    var h = location.hash.replace(/^#/, '');
+    var v = VIEWS.indexOf(h) >= 0 ? h : 'home';
+    if (h === 'admin') openGate();
+    document.body.dataset.view = v;
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== v; });
+    document.querySelectorAll('.banner').forEach(function (a) {
+      if (a.dataset.go === v) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- ล็อกโหมดแก้ไขด้วยรหัสผ่าน: เปิดด้วยลิงก์ท้าย #admin ---------- */
+  var PW_KEY = 'is-owner-pw-v1';
+  var OK_KEY = 'is-owner-ok';
+  var unlocked = false;
+  try { unlocked = sessionStorage.getItem(OK_KEY) === '1'; } catch (e) {}
+
+  function sha(s) {
+    var enc = new TextEncoder().encode('is-medieval|' + s);
+    return crypto.subtle.digest('SHA-256', enc).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function gateErr(msg) { $('gateErr').textContent = msg; }
+  function storedPw() { try { return localStorage.getItem(PW_KEY); } catch (e) { return null; } }
+  function showPen() { $('penBtn').hidden = !unlocked; }
+
+  function openGate() {
+    var first = !storedPw();
+    $('gateTitle').textContent = first ? 'ตั้งรหัสผ่านโหมดแก้ไข' : 'เข้าโหมดแก้ไข';
+    $('gateMsg').textContent = first
+      ? 'ตั้งรหัสผ่านสำหรับเข้าโหมดแก้ไขบนเครื่องนี้ ผู้ชมทั่วไปจะไม่เห็นปุ่มแก้ไข'
+      : 'ใส่รหัสผ่านเพื่อแก้ไขข้อความ';
+    $('gatePw2').hidden = !first;
+    $('gatePw2Label').hidden = !first;
+    $('gatePw').value = '';
+    $('gatePw2').value = '';
+    gateErr('');
+    $('gate').hidden = false;
+    $('gatePw').focus();
+  }
+  function closeGate() {
+    $('gate').hidden = true;
+    if (location.hash === '#admin') location.hash = 'home';
+  }
+  function unlock() {
+    unlocked = true;
+    try { sessionStorage.setItem(OK_KEY, '1'); } catch (e) {}
+    closeGate();
+    showPen();
+    setEditing(true);
+  }
+
+  $('gateCancel').addEventListener('click', closeGate);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('gate').hidden) closeGate();
+  });
+  $('gateForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) { gateErr('เบราว์เซอร์นี้ไม่รองรับการตั้งรหัสผ่าน'); return; }
+    var pw = $('gatePw').value;
+    var stored = storedPw();
+    if (!stored) {
+      if (pw.length < 6) { gateErr('รหัสผ่านต้องยาว 6 ตัวอักษรขึ้นไป'); return; }
+      if (pw !== $('gatePw2').value) { gateErr('รหัสผ่านสองช่องไม่ตรงกัน'); return; }
+      sha(pw).then(function (h) {
+        try { localStorage.setItem(PW_KEY, h); } catch (err) { gateErr('บันทึกรหัสผ่านไม่ได้ ลองเปิดนอกโหมดส่วนตัว'); return; }
+        unlock();
+      });
+    } else {
+      sha(pw).then(function (h) {
+        if (h === stored) unlock(); else gateErr('รหัสผ่านไม่ถูกต้อง');
+      });
+    }
+  });
+  showPen();
+
+  applyText();
+  renderRoster();
+  route();
+
+  /* ---------- เถาวัลย์และหญ้าที่เกาะบนป้ายธง ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var GREENS = ['#2f5a22', '#3f6b2a', '#4d7a30', '#5f8c38'];
+  var LEAF = 'M0 0C3-5 10-7 16 0C10 7 3 5 0 0Z';
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function se(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function pick(arr, r) { return arr[Math.floor(r() * arr.length)]; }
+
+  /* เส้นคดเคี้ยวเริ่มจาก (x0,y0) ไปตามทิศ ang (เรเดียน: 0 = ขวา, PI/2 = ลง) */
+  function walk(x0, y0, len, ang, wob, r) {
+    var pts = [], step = 5, n = Math.max(2, Math.round(len / step));
+    var ph = r() * 6.28, fr = 0.16 + r() * 0.14, x = x0, y = y0;
+    for (var i = 0; i <= n; i++) {
+      pts.push([x, y]);
+      var a = ang + Math.sin(i * fr + ph) * wob;
+      x += Math.cos(a) * step;
+      y += Math.sin(a) * step;
+    }
+    return pts;
+  }
+
+  function drawVine(g, pts, r, leafScale) {
+    var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    g.appendChild(se('path', { d: d, fill: 'none', stroke: '#2b4a1d', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    var side = r() < 0.5 ? 1 : -1;
+    for (var i = 1; i < pts.length - 1; i += 3 + (r() < 0.45 ? 1 : 0)) {
+      var p = pts[i], q = pts[i + 1];
+      var a = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+      side = -side;
+      var s = leafScale * (0.7 + r() * 0.75);
+      var rot = a + side * (35 + r() * 45);
+      var lf = se('g', { transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + rot.toFixed(0) + ') scale(' + s.toFixed(2) + ')' });
+      lf.appendChild(se('path', { d: LEAF, fill: pick(GREENS, r) }));
+      lf.appendChild(se('path', { d: 'M1 0L12 0', stroke: '#8fbc5a', 'stroke-width': 0.9, fill: 'none', 'stroke-linecap': 'round', opacity: 0.7 }));
+      g.appendChild(lf);
+      var roll = r();
+      if (roll < 0.16) {
+        var tr = se('path', { d: 'M0 0c5-1 9 3 7 7c-2 3-6 1-5-2', fill: 'none', stroke: '#4d7a30', 'stroke-width': 1.2, 'stroke-linecap': 'round',
+          transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + (rot + 180).toFixed(0) + ')' });
+        g.appendChild(tr);
+      } else if (roll > 0.92) {
+        g.appendChild(se('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 2.7, fill: '#f1e3a0' }));
+        g.appendChild(se('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 1, fill: '#c9972f' }));
+      }
+    }
+  }
+
+  function tuft(g, x, y, dir, h, r) {
+    var n = 6 + Math.floor(r() * 4);
+    for (var i = 0; i < n; i++) {
+      var bx = x + (i - n / 2) * 2.4 + r() * 2;
+      var hh = h * (0.5 + r() * 0.7);
+      var lean = (r() - 0.5) * 14;
+      g.appendChild(se('path', {
+        d: 'M' + bx.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + (bx + lean * 0.3).toFixed(1) + ' ' + (y + dir * hh * 0.55).toFixed(1) + ' ' + (bx + lean).toFixed(1) + ' ' + (y + dir * hh).toFixed(1),
+        fill: 'none', stroke: pick(GREENS, r), 'stroke-width': 1.8, 'stroke-linecap': 'round'
+      }));
+    }
+  }
+
+  function growVines(li, idx) {
+    var old = li.querySelector('.vines');
+    if (old) old.remove();
+    var w = li.offsetWidth, h = li.offsetHeight;
+    if (!w || !h) return;
+    var P = 18, r = rng(1000 + idx * 77);
+    var svg = se('svg', { 'class': 'vines', width: w + 2 * P, height: h + 2 * P, viewBox: '0 0 ' + (w + 2 * P) + ' ' + (h + 2 * P), 'aria-hidden': 'true', focusable: 'false' });
+    var g = se('g', {});
+    svg.appendChild(g);
+    var L = P + 3, R = P + w - 3, T = P, B = P + h;
+
+    /* หญ้าขึ้นตามขอบบนและมุมล่าง */
+    for (var x = L + 4; x < R - 4; x += 26 + r() * 14) tuft(g, x, T + 3, -1, 12 + r() * 9, r);
+    tuft(g, L + 6, B - 2, -1, 20, r);
+    tuft(g, R - 6, B - 2, -1, 20, r);
+
+    /* เถาข้างซ้ายและขวา: สลับว่าเลื้อยขึ้นหรือลงตามลำดับป้าย */
+    var up = idx % 2 === 0;
+    var left = up ? walk(L, B - 4, h * (0.5 + r() * 0.4), -Math.PI / 2, 0.35, r) : walk(L, T - 10, h * (0.5 + r() * 0.4), Math.PI / 2, 0.35, r);
+    var right = up ? walk(R, T - 10, h * (0.4 + r() * 0.45), Math.PI / 2, 0.35, r) : walk(R, B - 4, h * (0.4 + r() * 0.45), -Math.PI / 2, 0.35, r);
+    drawVine(g, left, r, 1.05);
+    drawVine(g, right, r, 1);
+
+    /* เถาพาดตามขอบบน แล้วมีเส้นห้อยลงมา */
+    var top = walk(L + 4, T - 3, w - 8, 0, 0.3, r);
+    top.forEach(function (p) { p[1] = Math.max(T - 12, Math.min(T + 12, p[1])); });
+    drawVine(g, top, r, 0.95);
+    for (var k = 0; k < 3; k++) {
+      var sp = top[Math.floor(top.length * (0.15 + k * 0.3 + r() * 0.15))];
+      if (sp) drawVine(g, walk(sp[0], sp[1], 22 + r() * 42, Math.PI / 2, 0.4, r), r, 0.85);
+    }
+
+    /* เถาห้อยจากปลายธงทั้งสองข้าง */
+    drawVine(g, walk(L, B - 4, 26 + r() * 28, Math.PI / 2, 0.4, r), r, 0.9);
+    drawVine(g, walk(R, B - 4, 26 + r() * 28, Math.PI / 2, 0.4, r), r, 0.9);
+
+    li.appendChild(svg);
+  }
+
+  var gateItems = document.querySelectorAll('.gates li');
+  gateItems.forEach(function (li, i) { growVines(li, i); });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) {
+        growVines(e.target, Array.prototype.indexOf.call(gateItems, e.target));
+      });
+    });
+    gateItems.forEach(function (li) { ro.observe(li); });
+  }
+
+  /* ---------- ต้นไม้ เถาวัลย์ และดอกไม้ประดับม้วนกระดาษ ---------- */
+  function flower(g, x, y, r) {
+    var col = pick(['#c24a3a', '#e0b84a', '#f6eed8'], r);
+    var hh = 14 + r() * 12, lean = (r() - 0.5) * 8;
+    var tx = x + lean, ty = y - hh;
+    g.appendChild(se('path', { d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L' + tx.toFixed(1) + ' ' + ty.toFixed(1), stroke: '#3f6b2a', 'stroke-width': 1.4, 'stroke-linecap': 'round', fill: 'none' }));
+    for (var i = 0; i < 5; i++) {
+      var a = i * 1.2566;
+      g.appendChild(se('circle', { cx: (tx + Math.cos(a) * 2.8).toFixed(1), cy: (ty + Math.sin(a) * 2.8).toFixed(1), r: 2.3, fill: col }));
+    }
+    g.appendChild(se('circle', { cx: tx.toFixed(1), cy: ty.toFixed(1), r: 1.6, fill: '#8a6a2f' }));
+  }
+
+  function tree(g, x, y, h, r) {
+    var tw = Math.max(5, h * 0.055), top = y - h * 0.82;
+    g.appendChild(se('path', {
+      d: 'M' + (x - tw) + ' ' + y + ' C' + (x - tw * 0.5) + ' ' + (y - h * 0.35) + ' ' + (x - tw * 0.5) + ' ' + (y - h * 0.65) + ' ' + (x - tw * 0.25) + ' ' + top +
+         ' L' + (x + tw * 0.25) + ' ' + top + ' C' + (x + tw * 0.5) + ' ' + (y - h * 0.65) + ' ' + (x + tw * 0.5) + ' ' + (y - h * 0.35) + ' ' + (x + tw) + ' ' + y + ' Z',
+      fill: '#5b3d1a'
+    }));
+    [[-1, 0.5], [1, 0.58], [-1, 0.7], [1, 0.76]].forEach(function (b) {
+      var by = y - h * b[1];
+      g.appendChild(se('path', {
+        d: 'M' + x + ' ' + by + ' q' + (b[0] * h * 0.14) + ' ' + (-h * 0.04) + ' ' + (b[0] * h * 0.26) + ' ' + (-h * 0.18),
+        fill: 'none', stroke: '#5b3d1a', 'stroke-width': (tw * 0.55).toFixed(1), 'stroke-linecap': 'round'
+      }));
+    });
+    var cx = x, cy = y - h * 0.8, rx = h * 0.4, ry = h * 0.27;
+    for (var i = 0; i < 24; i++) {
+      var a = r() * 6.283, d = Math.sqrt(r());
+      g.appendChild(se('circle', {
+        cx: (cx + Math.cos(a) * rx * d).toFixed(1), cy: (cy + Math.sin(a) * ry * d).toFixed(1),
+        r: (h * (0.06 + r() * 0.07)).toFixed(1), fill: pick(GREENS, r)
+      }));
+    }
+    for (var j = 0; j < 9; j++) {
+      var a2 = r() * 6.283, d2 = Math.sqrt(r());
+      g.appendChild(se('circle', {
+        cx: (cx + Math.cos(a2) * rx * 0.8 * d2).toFixed(1), cy: (cy - Math.abs(Math.sin(a2)) * ry * 0.7 * d2).toFixed(1),
+        r: (h * (0.025 + r() * 0.03)).toFixed(1), fill: '#8fbc5a', opacity: 0.55
+      }));
+    }
+    for (var k = 0; k < 3; k++) {
+      var hx = cx + (k - 1) * rx * 0.6 + (r() - 0.5) * 10, hy = cy + ry * 0.7;
+      drawVine(g, walk(hx, hy, 18 + r() * 34, Math.PI / 2, 0.4, r), r, 0.8);
+    }
+  }
+
+  function growPanel(p, idx) {
+    var old = p.querySelector(':scope > .decor');
+    if (old) old.remove();
+    var W = p.offsetWidth, H = p.offsetHeight;
+    if (!W || !H) return;
+    var r = rng(5000 + idx * 131);
+    var svg = se('svg', { 'class': 'decor', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var g = se('g', {});
+    svg.appendChild(g);
+    var wide = W >= 760, base = H - 16, s = wide ? 1 : 0.8, inset = wide ? 28 : 14;
+
+    if (wide) {
+      var th = Math.min(170, Math.max(110, H * 0.28));
+      tree(g, 66, base, th, r);
+      tree(g, W - 66, base, th * (0.85 + r() * 0.2), r);
+    }
+
+    for (var x = 24; x < W - 20; x += 14 + r() * 16) {
+      var nearEdge = x < 130 || x > W - 130;
+      tuft(g, x, base + 2, -1, nearEdge ? 18 + r() * 14 : 10 + r() * 10, r);
+      if (r() < 0.22) flower(g, x + 6, base + 2, r);
+    }
+
+    drawVine(g, walk(inset, 8, H * (wide ? 0.5 + r() * 0.35 : 0.3 + r() * 0.15), Math.PI / 2, 0.3, r), r, 1.05 * s);
+    drawVine(g, walk(W - inset, 8, H * (wide ? 0.45 + r() * 0.35 : 0.3 + r() * 0.15), Math.PI / 2, 0.3, r), r, 1.05 * s);
+    var hang = wide ? [58, 96, W - 58, W - 96] : [40, W - 40];
+    hang.forEach(function (hx) {
+      drawVine(g, walk(hx, 10, 18 + r() * 36, Math.PI / 2, 0.4, r), r, 0.85 * s);
+    });
+    drawVine(g, walk(inset + 8, base, H * (0.25 + r() * 0.2), -Math.PI / 2, 0.35, r), r, s);
+    drawVine(g, walk(W - inset - 8, base, H * (0.25 + r() * 0.2), -Math.PI / 2, 0.35, r), r, s);
+
+    p.insertBefore(svg, p.firstChild);
+  }
+
+  var panelEls = document.querySelectorAll('.scroll');
+  panelEls.forEach(function (p, i) { growPanel(p, i); });
+  if (window.ResizeObserver) {
+    var ro2 = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) {
+        growPanel(e.target, Array.prototype.indexOf.call(panelEls, e.target));
+      });
+    });
+    panelEls.forEach(function (p) { ro2.observe(p); });
+  }
+})();
+</script>
+
+</body>
+</html>
