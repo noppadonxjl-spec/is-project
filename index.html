@@ -355,6 +355,7 @@ body.editing .penbtn { display: none; }
 
 <div class="editbar" id="editbar" role="region" aria-label="โหมดแก้ไข" hidden>
   <span id="hint">โหมดแก้ไข · คลิกที่ข้อความแล้วพิมพ์ได้เลย บันทึกอัตโนมัติ</span>
+  <button id="exportBtn" type="button">ดาวน์โหลด content.json</button>
   <button id="resetBtn" type="button">ล้างที่แก้ไข</button>
   <button id="doneBtn" type="button" class="primary">เสร็จสิ้น</button>
 </div>
@@ -392,27 +393,50 @@ body.editing .penbtn { display: none; }
   var editing = false;
   var pickIndex = -1;
 
-  try {
-    var raw = localStorage.getItem(KEY);
-    if (raw) {
-      var s = JSON.parse(raw);
-      if (s && typeof s === 'object') {
-        if (s.text && typeof s.text === 'object') {
-          Object.keys(DEFAULTS.text).forEach(function (k) {
-            if (typeof s.text[k] === 'string') state.text[k] = s.text[k].slice(0, 20000);
-          });
-        }
-        if (Array.isArray(s.members)) {
-          state.members = s.members.filter(function (m) { return m && typeof m === 'object'; }).slice(0, 16).map(function (m) {
-            return {
-              name: str(m.name), detail: str(m.detail), role: str(m.role),
-              photo: (typeof m.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.photo)) ? m.photo : ''
-            };
-          });
-        }
-      }
+  function mergeState(s) {
+    if (!s || typeof s !== 'object') return;
+    if (s.text && typeof s.text === 'object') {
+      Object.keys(DEFAULTS.text).forEach(function (k) {
+        if (typeof s.text[k] === 'string') state.text[k] = s.text[k].slice(0, 20000);
+      });
     }
-  } catch (e) {}
+    if (Array.isArray(s.members)) {
+      state.members = s.members.filter(function (m) { return m && typeof m === 'object'; }).slice(0, 16).map(function (m) {
+        return {
+          name: str(m.name), detail: str(m.detail), role: str(m.role),
+          photo: (typeof m.photo === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.photo)) ? m.photo : ''
+        };
+      });
+    }
+  }
+
+  /* ร่างที่แก้ไว้ในเครื่อง (localStorage) ใช้เฉพาะเจ้าของที่ปลดล็อกแล้วเท่านั้น */
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) mergeState(JSON.parse(raw));
+    } catch (e) {}
+  }
+
+  /* ข้อมูลจริงที่ทุกคนเห็น: ไฟล์ content.json ที่อยู่คู่กับ index.html */
+  function loadRemote(done) {
+    if (!window.fetch) { done(); return; }
+    fetch('content.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) mergeState(j); })
+      .catch(function () {})
+      .then(done);
+  }
+
+  function exportJSON() {
+    var blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
 
   function save() {
     try {
@@ -571,8 +595,7 @@ body.editing .penbtn { display: none; }
     armed = false;
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = clone(DEFAULTS);
-    applyText();
-    renderRoster();
+    loadRemote(function () { applyText(); renderRoster(); });
     b.textContent = 'ล้างที่แก้ไข';
   });
 
@@ -659,6 +682,11 @@ body.editing .penbtn { display: none; }
   applyText();
   renderRoster();
   route();
+  loadRemote(function () {
+    if (unlocked) loadDraft();
+    if (!editing) { applyText(); renderRoster(); }
+  });
+  $('exportBtn').addEventListener('click', exportJSON);
 
   /* ---------- เถาวัลย์และหญ้าที่เกาะบนป้ายธง ---------- */
   var NS = 'http://www.w3.org/2000/svg';
